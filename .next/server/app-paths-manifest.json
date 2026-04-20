@@ -1,0 +1,20 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/(portal)/help/handbook/page": "app/(portal)/help/handbook/page.js",
+  "/(portal)/approvals/page": "app/(portal)/approvals/page.js",
+  "/(portal)/help/contact/page": "app/(portal)/help/contact/page.js",
+  "/(portal)/help/page": "app/(portal)/help/page.js",
+  "/(portal)/analytics/page": "app/(portal)/analytics/page.js",
+  "/(portal)/help/shortcuts/page": "app/(portal)/help/shortcuts/page.js",
+  "/(portal)/media/page": "app/(portal)/media/page.js",
+  "/(portal)/help/status/page": "app/(portal)/help/status/page.js",
+  "/(portal)/notifications/page": "app/(portal)/notifications/page.js",
+  "/(portal)/overview/page": "app/(portal)/overview/page.js",
+  "/(portal)/warehouse/page": "app/(portal)/warehouse/page.js",
+  "/(portal)/orders/page": "app/(portal)/orders/page.js",
+  "/(portal)/orders/[id]/page": "app/(portal)/orders/[id]/page.js",
+  "/(portal)/products/page": "app/(portal)/products/page.js",
+  "/(portal)/settings/page": "app/(portal)/settings/page.js",
+  "/(portal)/profile/page": "app/(portal)/profile/page.js"
+}

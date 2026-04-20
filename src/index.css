@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vendor Portal Design System — Premium B2B */
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 222 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 25% 12%;
+
+    /* Primary brand: #FF4B00 */
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 18 100% 38%;
+    --primary-light: 18 100% 96%;
+    --primary-glow: 22 100% 60%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 25% 12%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 18 100% 96%;
+    --accent-foreground: 18 100% 38%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 62% 32%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 150 60% 95%;
+
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 95%;
+
+    --info: 217 91% 53%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 214 95% 96%;
+
+    --indigo: 239 84% 60%;
+    --indigo-light: 226 100% 96%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 18 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 222 25% 10%;
+    --sidebar-foreground: 220 14% 75%;
+    --sidebar-primary: 18 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 25% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 25% 18%;
+    --sidebar-ring: 18 100% 50%;
+    --sidebar-muted: 220 14% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(18 100% 50%), hsl(22 100% 60%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 20% 99%), hsl(220 14% 96%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(220 20% 99%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 25% 12% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(222 25% 12% / 0.08), 0 2px 4px -2px hsl(222 25% 12% / 0.04);
+    --shadow-lg: 0 12px 32px -8px hsl(222 25% 12% / 0.12), 0 4px 12px -4px hsl(222 25% 12% / 0.06);
+    --shadow-glow: 0 8px 32px -8px hsl(18 100% 50% / 0.35);
+
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    font-variant-ligatures: common-ligatures;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.005em;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, sans-serif;
+    @apply tracking-tight text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1 { letter-spacing: -0.035em; line-height: 1.05; font-weight: 700; }
+  h2 { letter-spacing: -0.028em; line-height: 1.15; font-weight: 700; }
+  h3 { letter-spacing: -0.022em; line-height: 1.25; font-weight: 700; }
+  h4 { letter-spacing: -0.018em; line-height: 1.35; font-weight: 600; }
+  /* Tabular numbers everywhere they matter for data */
+  .tabular-nums, table, [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Slight optical fix for tiny labels */
+  .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\] {
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] transition-[var(--transition-base)];
+  }
+  .glass-panel {
+    @apply rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm;
+  }
+}
+
+/* === Custom scrollbars === */
+@layer base {
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  /* WebKit / Chromium / Safari */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.28);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.55);
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Sidebar (dark) scrollbar override */
+  [data-bm-scope="sidebar"] {
+    scrollbar-color: hsl(var(--sidebar-muted) / 0.35) transparent;
+  }
+  [data-bm-scope="sidebar"]::-webkit-scrollbar-thumb {
+    background: hsl(var(--sidebar-muted) / 0.35);
+    background-clip: padding-box;
+  }
+  [data-bm-scope="sidebar"]::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.7);
+    background-clip: padding-box;
+  }
+
+  /* Helper for components that want the same look explicitly */
+  .bm-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  .bm-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .bm-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .bm-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
+    background-clip: padding-box;
+  }
+}
